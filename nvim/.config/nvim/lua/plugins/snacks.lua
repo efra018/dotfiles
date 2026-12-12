@@ -3,7 +3,7 @@ return {
 	priority = 1000,
 	lazy = false,
 	opts = {
-		notifier = { enabled = true, timeout = 3000 },
+		notifier = { enabled = true, top_down = false, timeout = 2500 },
 		indent = { enabled = true },
 		scroll = { enabled = true },
 		bigfile = { enabled = true },
@@ -16,6 +16,11 @@ return {
 			enabled = true,
 			sources = {
 				explorer = {
+					layout = {
+						layout = {
+							position = "right",
+						},
+					},
 					hidden = true, -- Muestra los archivos ocultos por defecto
 					ignored = true, -- (opcional) muestra archivos ignorados por git
 					win = {
