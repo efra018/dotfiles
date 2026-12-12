@@ -7,8 +7,9 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-  "tab_size": 8,
-  "hard_tabs": true,
+  // "tab_size": 8,
+  // "hard_tabs": true,
+  "buffer_font_size": 13.0,
   "vim": {
     "toggle_relative_line_numbers": true
   },
@@ -17,7 +18,7 @@
   "project_panel": {
     "hide_root": false,
     "auto_fold_dirs": false,
-    "dock": "left",
+    "dock": "right",
   },
   "buffer_font_family" : "JetBrainsMono Nerd Font",
   "outline_panel": {
@@ -43,7 +44,6 @@
   },
   "buffer_line_height": "standard",
   "ui_font_size": 15.0,
-  "buffer_font_size": 14.0,
   "theme": {
     "mode": "dark",
     "light": "One Light",
@@ -79,5 +79,10 @@
       },
       "code_actions_on_format": {},
     },
+    "Astro": {
+      "tab_size": 2,
+      "format_on_save" : "on",
+
+    }
   },
 }
