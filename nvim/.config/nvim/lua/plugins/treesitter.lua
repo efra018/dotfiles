@@ -12,6 +12,7 @@ return {
 			"json",
 			"yaml",
 			"bash",
+			"astro",
 		},
 		auto_install = true,
 		highlight = {

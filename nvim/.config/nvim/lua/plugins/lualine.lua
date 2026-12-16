@@ -4,7 +4,8 @@ return {
 	opts = {
 		options = {
 			icons_enabled = true,
-			theme = "gruvbox", -- Se adapta directamente a tu tema Gruvbox
+			--theme = "gruvbox", -- Se adapta directamente a tu tema Gruvbox
+			theme = "tokyonight",
 			component_separators = { left = "", right = "" },
 			section_separators = { left = "", right = "" },
 			globalstatus = true, -- Una sola barra limpia en la parte inferior aunque dividas ventanas
