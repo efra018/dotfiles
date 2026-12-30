@@ -13,6 +13,7 @@ return {
 			"yaml",
 			"bash",
 			"astro",
+			"typescript",
 		},
 		auto_install = true,
 		highlight = {
