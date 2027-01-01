@@ -1,6 +1,6 @@
 return {
 	"neovim/nvim-lspconfig",
-	--event = { "BufReadPre", "BufNewFile" },
+	event = { "BufReadPre", "BufNewFile" },
 	dependencies = {
 		"mason-org/mason.nvim",
 		"saghen/blink.cmp",
@@ -15,31 +15,6 @@ return {
 		},
 	},
 	config = function()
-		--vim.diagnostic.config({
-		--	virtual_text = {
-		--		prefix = "● ", -- Puedes cambiarlo por "■ ", "▎ ", o ""
-		--		spacing = 4,
-		--		source = "if_many", -- Muestra qué servidor (astro, lua_ls) generó el error
-		--	},
-		--	signs = {
-		--		line_hl = {
-		--			[vim.diagnostic.severity.ERROR] = "DiagnosticVirtualTextError",
-		--			[vim.diagnostic.severity.WARN] = "DiagnosticVirtualTextWarn",
-		--		},
-		--	},
-		--	severity_sort = true, -- Muestra primero los errores antes que las advertencias
-		--	update_in_insert = false, -- No molesta mientras escribes hasta salir a modo Normal
-		--})
-		---- Atajos globales de diagnósticos (<leader>d para ver el error flotante)
-		--vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Mostrar diagnóstico flotante" })
-		--vim.keymap.set("n", "[d", function()
-		--	vim.diagnostic.jump({ count = -1, float = true })
-		--end, { desc = "Diagnóstico anterior" })
-		--vim.keymap.set("n", "]d", function()
-		--	vim.diagnostic.jump({ count = 1, float = true })
-		--end, { desc = "Siguiente diagnóstico" })
-		--vim.keymap.set("n", "<space>lq", vim.diagnostic.setloclist, { desc = "Lista de diagnósticos" })
-
 		-- Atajos locales cuando un LSP se conecta al buffer
 		vim.api.nvim_create_autocmd("LspAttach", {
 			group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true }),
@@ -65,77 +40,33 @@ return {
 			capabilities = capabilities,
 		})
 
-		-- 1. Configuración de Clangd
-		vim.lsp.config("clangd", {
-			cmd = { "clangd" },
-		})
-
-		vim.lsp.config("vtsls", {
-			settings = {
-				typescript = {
-					updateImportsOnFileMove = { enabled = "always" },
-					suggest = { completeFunctionCalls = true },
-				},
-				vtsls = {
-					enableMoveToFileCodeAction = true,
-					autoUseWorkspaceTsdk = true, -- Usa la versión de TS de tu proyecto (más rápido)
-				},
-			},
-		})
-
-		-- vim.lsp.enable("vtsls")
-		-- 2. Configuración de Lua
+		-- Configuración de Lua (corregido el typo checkThirdParty)
 		vim.lsp.config("lua_ls", {
 			settings = {
 				Lua = {
 					workspace = {
-						checkThridParty = false,
+						checkThirdParty = false,
 					},
 					telemetry = { enable = false },
 					diagnostics = {
-						globals = { "vim" },
+						globals = { "vim", "Snacks" },
 					},
 				},
 			},
 		})
-
-		-- Si usas Neovim 0.11+ (vim.lsp.config)
-		vim.lsp.config("astro", {
-			init_options = {
-				typescript = {
-					-- Busca primero en el proyecto local; si no, usa el de Mason
-					tsdk = vim.fn.getcwd() .. "/node_modules/typescript/lib",
-				},
-			},
-		})
-		-- vim.lsp.config("astro", {
-		-- 	init_options = {
-		-- 		typescript = {
-		-- 			tsdk = vim.fn.stdpath("data")
-		-- 				.. "/mason/packages/typescript-language-server/node_modules/typescript/lib",
-		-- 		},
-		-- 	},
-		-- })
-		-- 3. Configuración de Dart
-		-- vim.lsp.config("dartls", {
-		-- 	cmd = { "dart", "language-server", "--protocol=lsp" },
-		-- })
-
-		-- Habilitar los servidores activos
-		vim.lsp.enable({ "vtsls", "clangd", "lua_ls", "basedpyright", "astro" })
 
 		-- Configuración unificada de diagnósticos
 		vim.diagnostic.config({
 			underline = true,
-			virtual_text = false,
+			virtual_text = false, -- Cambiado a true para ver errores en línea
 			update_in_insert = false,
 			severity_sort = true,
 			signs = {
 				text = {
-					[vim.diagnostic.severity.ERROR] = "", -- O prueba: "✘ ", "● ", "▌ ", " "
-					[vim.diagnostic.severity.WARN] = "", -- O prueba: "▲ ", "● ", "▌ ", " "
-					[vim.diagnostic.severity.HINT] = "", -- O prueba: "◆ ", "● ", "▌ ", " "
-					[vim.diagnostic.severity.INFO] = "", -- O prueba: "■ ", "● ", "▌ ", " "
+					[vim.diagnostic.severity.ERROR] = "",
+					[vim.diagnostic.severity.WARN] = "",
+					[vim.diagnostic.severity.HINT] = "",
+					[vim.diagnostic.severity.INFO] = "",
 				},
 			},
 			float = {

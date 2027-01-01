@@ -36,3 +36,4 @@ vim.opt.splitbelow = true
 -- Historial persistente y tiempos de respuesta rápidos
 vim.opt.undofile = true
 vim.opt.updatetime = 250
+vim.opt.timeoutlen = 300

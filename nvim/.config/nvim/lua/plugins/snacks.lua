@@ -3,9 +3,12 @@ return {
 	priority = 1000,
 	lazy = false,
 	opts = {
+		words = { enabled = true },
+		scope = { enabled = true },
+		statuscolumn = { enabled = true },
 		notifier = { enabled = true, top_down = false, timeout = 2500 },
 		indent = { enabled = true },
-		scroll = { enabled = true },
+		scroll = { enabled = false },
 		bigfile = { enabled = true },
 		input = { enabled = true },
 		explorer = {
@@ -34,10 +37,17 @@ return {
 				},
 			},
 		},
+		-- Agregado: Terminal integrada (reemplazo de toggleterm)
+		terminal = {
+			enabled = true,
+			win = {
+				position = "float",
+				border = "rounded",
+			},
+		},
 	},
 	keys = {
 		-- Explorador de archivos (árbol lateral)
-
 		{
 			"<leader>o",
 			function()
@@ -58,6 +68,31 @@ return {
 			desc = "Abrir/cerrar explorador de archivos",
 		},
 
+		-- Terminal integrada (agregado)
+		{
+			"<leader>tt",
+			function()
+				Snacks.terminal()
+			end,
+			mode = { "n", "t" },
+			desc = "Terminal flotante",
+		},
+		{
+			"<leader>th",
+			function()
+				Snacks.terminal(nil, { win = { position = "bottom", height = 0.3 } })
+			end,
+			mode = { "n", "t" },
+			desc = "Terminal abajo (estilo VS Code)",
+		},
+		{
+			"<leader>gg",
+			function()
+				Snacks.lazygit()
+			end,
+			desc = "Lazygit",
+		},
+
 		-- Notificaciones
 		{
 			"<leader>un",
@@ -67,7 +102,7 @@ return {
 			desc = "Ocultar notificaciones",
 		},
 		{
-			"<leader>nh",
+			"<leader>n",
 			function()
 				Snacks.notifier.show_history()
 			end,
@@ -75,6 +110,13 @@ return {
 		},
 
 		-- Buscador de archivos y texto (Snacks.picker)
+		{
+			"<leader><space>",
+			function()
+				Snacks.picker.smart()
+			end,
+			desc = "Buscar archivos (Smart)",
+		},
 		{
 			"<leader>ff",
 			function()
